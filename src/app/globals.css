@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  --color-ultra-950: #0a1247;
+  --color-ultra-800: #1a2a9e;
+  --color-ultra-700: #2236c4;
+  --color-mist-50: #f5f6fc;
+  --color-mist-100: #e7eaf7;
+  --color-mist-300: #b9c1e2;
+  --color-ink: #0c1233;
+  --color-ink-soft: #4a5278;
+  --color-leaf: #f7c548;
+  --color-leaf-dark: #e9ae22;
+  --color-alert: #a81e2d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-mist-50 text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-leaf-dark);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Wide and heavy, like lettering struck into a bar. */
+@utility struck {
+  font-stretch: 118%;
+  font-weight: 780;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md px-5 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-gold {
+  @apply bg-leaf text-ink hover:bg-leaf-dark;
+}
+
+@utility field {
+  @apply w-full rounded-md border border-ink-soft/60 bg-white px-3 py-2.5 text-base text-ink;
+}
+
+/* The bag slides in from the right as a native dialog. */
+.bag {
+  transition:
+    translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+  translate: 100% 0;
+}
+.bag[open] {
+  translate: 0 0;
+}
+@starting-style {
+  .bag[open] {
+    translate: 100% 0;
+  }
+}
+.bag::backdrop {
+  background: rgb(10 18 71 / 0.55);
+}
